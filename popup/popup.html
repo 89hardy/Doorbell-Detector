@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doorbell Detector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🔔 Doorbell Detector</h1>
+    </div>
+    
+    <div class="status-section">
+      <div class="status-indicator">
+        <div class="status-light" id="statusLight"></div>
+        <span id="statusText">Not Listening</span>
+      </div>
+    </div>
+    
+    <div class="audio-level-section">
+      <label>Audio Level</label>
+      <div class="level-bar-container">
+        <div class="level-bar" id="levelBar"></div>
+      </div>
+      <div class="level-text" id="levelText">0%</div>
+    </div>
+    
+    <div class="threshold-section">
+      <label for="thresholdSlider">
+        Sensitivity Threshold: <span id="thresholdValue">50%</span>
+      </label>
+      <input 
+        type="range" 
+        id="thresholdSlider" 
+        min="10" 
+        max="90" 
+        value="50" 
+        class="slider"
+      >
+      <small>Move left for more sensitive detection</small>
+    </div>
+    
+    <div class="controls">
+      <button id="startBtn" class="btn btn-start">
+        <span class="btn-icon">▶️</span>
+        <span>Start Listening</span>
+      </button>
+      <button id="stopBtn" class="btn btn-stop" disabled>
+        <span class="btn-icon">⏹️</span>
+        <span>Stop</span>
+      </button>
+      <button id="testBtn" class="btn btn-test">
+        <span class="btn-icon">🧪</span>
+        <span>Test Alert</span>
+      </button>
+    </div>
+    
+    <div class="info">
+      <p>This extension monitors audio from your microphone and alerts you when a loud sound (like a doorbell) is detected.</p>
+      <p><strong>Note:</strong> Firefox will ask for microphone permission when you click "Start Listening".</p>
+    </div>
+    
+    <div class="error-message" id="errorMessage" style="display: none;">
+      <strong>⚠️ Error:</strong> <span id="errorText"></span>
+    </div>
+    
+    <div class="stats-section">
+      <div class="stat">
+        <span class="stat-label">Detections Today:</span>
+        <span class="stat-value" id="detectionsCount">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Last Detection:</span>
+        <span class="stat-value" id="lastDetection">Never</span>
+      </div>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

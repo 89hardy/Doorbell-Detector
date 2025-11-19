@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doorbell Alert!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      cursor: pointer;
+    }
+    
+    .alert-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #ff9800 0%, #ff5722 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 999999;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .alert-overlay.show {
+      opacity: 1;
+    }
+    
+    .alert-overlay.flash {
+      animation: flashAnimation 0.5s ease-in-out;
+    }
+    
+    @keyframes flashAnimation {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    
+    .bell-icon {
+      font-size: 180px;
+      margin-bottom: 30px;
+      animation: bellShake 0.5s ease-in-out infinite;
+      filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
+    }
+    
+    @keyframes bellShake {
+      0%, 100% { transform: rotate(-15deg); }
+      50% { transform: rotate(15deg); }
+    }
+    
+    .alert-title {
+      font-size: 80px;
+      font-weight: 900;
+      color: white;
+      text-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+      animation: pulse 1s ease-in-out infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    .alert-subtitle {
+      font-size: 32px;
+      color: rgba(255, 255, 255, 0.95);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      margin-bottom: 40px;
+    }
+    
+    .alert-dismiss {
+      font-size: 20px;
+      color: rgba(255, 255, 255, 0.8);
+      background: rgba(0, 0, 0, 0.2);
+      padding: 15px 30px;
+      border-radius: 30px;
+      margin-top: 20px;
+    }
+    
+    .test-badge {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      background: rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-size: 18px;
+      font-weight: 600;
+      backdrop-filter: blur(10px);
+    }
+    
+    .countdown {
+      position: absolute;
+      bottom: 40px;
+      font-size: 24px;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="alert-overlay" id="alertOverlay">
+    <div class="test-badge" id="testBadge" style="display: none;">TEST ALERT</div>
+    <div class="bell-icon">🔔</div>
+    <div class="alert-title">DOORBELL!</div>
+    <div class="alert-subtitle">Someone is at your door</div>
+    <div class="alert-dismiss">Click anywhere or press any key to dismiss</div>
+    <div class="countdown" id="countdown">Auto-closing in 10 seconds</div>
+  </div>
+  
+  <script src="alert.js"></script>
+</body>
+</html>
